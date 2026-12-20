@@ -8,6 +8,16 @@ header,#status,#detail{flex:none} #status,#detail{padding:3px 6px;font-size:10px
 .viewport{overflow-x:auto;overflow-y:hidden;overscroll-behavior:none;touch-action:pan-x;-webkit-overflow-scrolling:auto;min-height:0;flex:1}
 #table{height:100%;} #table th,#table td{height:auto;line-height:1; padding:0} #table thead tr{height:8%} #table tbody tr{height:6.57142857%} #table thead button{min-height:0;height:100%;padding:0 2px;line-height:1;font-size:clamp(8px,2.6dvh,11px)} #table thead button small{font-size:inherit} #table tbody th{font-size:clamp(8px,3dvh,12px)}
 @media(max-height:400px){header button,header input,header select{min-height:24px;padding:2px 5px;font-size:11px} .app{gap:2px} #table thead button small{display:inline;margin-left:2px}}
+
+/* Equal-height lanes, independent of native table row distribution. */
+#table{display:block;height:auto;min-width:100%;width:max-content}
+#table thead,#table tbody{display:block}
+#table thead tr,#table tbody tr{display:flex;height:var(--lane-height,20px);width:max-content;min-width:100%}
+#table thead tr{height:var(--heading-height,28px)}
+#table th,#table td{display:flex;align-items:center;justify-content:center;flex:0 0 var(--cell);height:100%;min-height:0;max-height:100%;overflow:hidden}
+#table .lane{flex-basis:var(--lane)} #table .sum{flex-basis:var(--sum)}
+#table thead button{display:block;overflow:hidden;max-height:100%}
+#table tbody th{font-size:min(12px,calc(var(--lane-height,20px) * .65))}
 </style></head><body><main class="app"><header><div class="controls"><button id="prev" aria-label="Предыдущий день">‹</button><input type="date" id="date" aria-label="Дата"><button id="next" aria-label="Следующий день">›</button><button id="refresh" aria-label="Обновить">↻</button><select id="scale" aria-label="Масштаб времени"><option value="15">15 минут</option><option value="60">1 час</option><option value="1">1 минута</option></select><select id="jump" aria-label="Перейти ко времени"></select></div></header><div id="status" role="status"></div><div id="detail" role="status"></div><div class="viewport" id="viewport"><table id="table"></table></div></main><script>
 const URL_BASE='https://ewcqgzagukstaotmagpg.supabase.co', KEY='sb_publishable_ZvYYXAB134dKxQpZW6CWDA_bbsFg6gg';
 const $=id=>document.getElementById(id), date=$('date'), table=$('table'), viewport=$('viewport');
@@ -26,5 +36,16 @@ table.addEventListener('click',e=>{const b=e.target.closest('button[data-group]'
 $('scale').onchange=()=>{expanded.clear();render(Number($('jump').value))};for(let i=0;i<24;i++)$('jump').add(new Option(time(i*60),i*60));$('jump').onchange=()=>jump(Number($('jump').value));$('prev').onclick=()=>dayShift(-1);$('next').onclick=()=>dayShift(1);$('refresh').onclick=load;date.onchange=load;
 viewport.addEventListener('touchstart',e=>{if(e.touches.length===1){viewport._x=e.touches[0].clientX;viewport._y=e.touches[0].clientY;}},{passive:true});
 viewport.addEventListener('touchmove',e=>{if(e.touches.length===1&&Math.abs(e.touches[0].clientY-viewport._y)>Math.abs(e.touches[0].clientX-viewport._x)&&e.cancelable)e.preventDefault();},{passive:false});
+
+function fitEqualRows(){
+  const available=viewport.clientHeight;
+  const heading=Math.min(36,Math.max(16,Math.floor(available*0.08)));
+  const lane=Math.max(0,Math.floor((available-heading)/14));
+  table.style.setProperty('--heading-height',heading+'px');
+  table.style.setProperty('--lane-height',lane+'px');
+}
+new ResizeObserver(fitEqualRows).observe(viewport);
+window.addEventListener('resize',fitEqualRows);
+fitEqualRows();
 date.value=kyiv(new Date(Date.now()-86400000)).slice(0,10);load();
 </script></body></html>
