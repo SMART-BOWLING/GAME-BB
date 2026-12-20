@@ -18,21 +18,51 @@ header,#status,#detail{flex:none} #status,#detail{padding:3px 6px;font-size:10px
 #table .lane{flex-basis:var(--lane)} #table .sum{flex-basis:var(--sum)}
 #table thead button{display:block;overflow:hidden;max-height:100%}
 #table tbody th{font-size:min(12px,calc(var(--lane-height,20px) * .65))}
+
+.app{gap:4px;padding: max(0px,env(safe-area-inset-top)) max(4px,env(safe-area-inset-right)) max(4px,env(safe-area-inset-bottom)) max(4px,env(safe-area-inset-left))}
+header{order:3;flex:none} #status,#detail{order:2} .viewport{order:1}
+header .controls{display:flex;flex-wrap:nowrap;width:100%;gap:4px;align-items:center}
+header button,header input,header select{min-height:44px;height:44px;font-size:14px;padding:4px 8px;touch-action:manipulation}
+header button{min-width:44px;flex:0 0 44px} header input{flex:1;min-width:0;width:130px} header select{min-width:0;max-width:none;flex:1}
+@media(max-width:480px){header .controls{flex-wrap:wrap} header input{flex:1 1 100px} header select{flex:1 1 40%}}
+#table tbody th{font-size:clamp(5px,calc(var(--lane-height,20px) * .65),12px)}
+
+/* Fill available width without shrinking timeline cells below their minimum. */
+#table{width:max(100%,calc(var(--lane) + var(--sum) + var(--column-count,24) * var(--cell)))}
+#table thead tr,#table tbody tr{width:100%;min-width:0}
+#table th:not(.lane):not(.sum),#table td{flex:1 0 var(--cell);min-width:var(--cell)}
 </style></head><body><main class="app"><header><div class="controls"><button id="prev" aria-label="Предыдущий день">‹</button><input type="date" id="date" aria-label="Дата"><button id="next" aria-label="Следующий день">›</button><button id="refresh" aria-label="Обновить">↻</button><select id="scale" aria-label="Масштаб времени"><option value="15">15 минут</option><option value="60">1 час</option><option value="1">1 минута</option></select><select id="jump" aria-label="Перейти ко времени"></select></div></header><div id="status" role="status"></div><div id="detail" role="status"></div><div class="viewport" id="viewport"><table id="table"></table></div></main><script>
 const URL_BASE='https://ewcqgzagukstaotmagpg.supabase.co', KEY='sb_publishable_ZvYYXAB134dKxQpZW6CWDA_bbsFg6gg';
 const $=id=>document.getElementById(id), date=$('date'), table=$('table'), viewport=$('viewport');
 const time=i=>String(Math.floor(i/60)).padStart(2,'0')+':'+String(i%60).padStart(2,'0');
 const fmt=n=>Math.floor(n/60)+'ч '+n%60+'м';
 const kyiv=d=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Kyiv',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(d);
-let rows=[],expanded=new Set(),controller,seq=0;
+let deviceIds=[],rows=[],expanded=new Set(),controller,seq=0,initialJumpPending=true;
 function status(text='',error=false){$('status').textContent=text;$('status').classList.toggle('error',error)}
 function dayShift(n){const d=new Date(date.value+'T12:00:00Z');d.setUTCDate(d.getUTCDate()+n);date.value=d.toISOString().slice(0,10);load()}
-function makeRows(data){const map=new Map(data.map(r=>[r.device_id,r]));return Array.from({length:14},(_,i)=>{const r=map.get(i+1), states=new Uint8Array(1440);if(!r)return {states,count:null,active:0};const h=new Set(r.heartbeat_times.map(v=>v.slice(0,5))),s=new Set(r.sensor_times.map(v=>v.slice(0,5)));const stamp=kyiv(new Date(r.updated_at)), cutoff=stamp.slice(0,10)===date.value?stamp.slice(11,16):'24:00';let active=0;for(let m=0;m<1440;m++){const t=time(m);states[m]=s.has(t)?3:h.has(t)?2:t>=cutoff?0:1;if(states[m]===3)active++}return {states,count:r.sensor_count,active}})}
+function makeRows(data){const map=new Map(data.map(r=>[r.device_id,r]));return deviceIds.map(device=>{const r=map.get(device), states=new Uint8Array(1440);if(!r)return {states,count:null,active:0};const h=new Set(r.heartbeat_times.map(v=>v.slice(0,5))),s=new Set(r.sensor_times.map(v=>v.slice(0,5)));const stamp=kyiv(new Date(r.updated_at)), cutoff=stamp.slice(0,10)===date.value?stamp.slice(11,16):'24:00';let active=0;for(let m=0;m<1440;m++){const t=time(m);states[m]=s.has(t)?3:h.has(t)?2:t>=cutoff?0:1;if(states[m]===3)active++}return {states,count:r.sensor_count,active}})}
 function columns(){const step=Number($('scale').value),out=[];for(let i=0;i<1440;i+=step){if(step>1&&expanded.has(i)){for(let j=i;j<i+step;j++)out.push({start:j,len:1,parent:i,first:j===i})}else out.push({start:i,len:step,parent:i,first:true})}return out}
-function render(anchor){const cols=columns(),step=Number($('scale').value);let html='<thead><tr><th class="lane">№</th><th class="sum">Время</th>';for(const c of cols){html+=`<th data-start="${c.start}" class="${c.start%60===0?'hourstart':''}"><button data-group="${c.parent}" ${step===1?'disabled':''}>${time(c.start)}${step>1&&c.first?'<small>'+(expanded.has(c.parent)?'−':'+')+'</small>':''}</button></th>`}html+='</tr></thead><tbody>';rows.forEach((r,i)=>{html+=`<tr><th class="lane">${i+1}</th><th class="sum" title="Суточный счётчик: ${r.count??'нет данных'}">${r.count===null?'—':fmt(r.active)}</th>`;for(const c of cols){const n=[0,0,0,0];for(let j=c.start;j<c.start+c.len;j++)n[r.states[j]]++;const cls=n[3]===c.len?'cycle':n[2]===c.len?'on':n[1]===c.len?'off':n[0]===c.len?'unknown':'mixed';html+=`<td class="${cls} ${c.start%60===0?'hourstart':''}" data-lane="${i}" data-start="${c.start}" data-len="${c.len}" style="--active:${n[3]/c.len*100}%;--online:${(n[3]+n[2])/c.len*100}%;--known:${(c.len-n[0])/c.len*100}%"></td>`}html+='</tr>'});table.innerHTML=html+'</tbody>';if(anchor!==undefined)jump(anchor)}
+function render(anchor){const cols=columns(),step=Number($('scale').value);table.style.setProperty('--column-count',cols.length);let html='<thead><tr><th class="lane">№</th><th class="sum">Время</th>';for(const c of cols){html+=`<th data-start="${c.start}" class="${c.start%60===0?'hourstart':''}"><button data-group="${c.parent}" ${step===1?'disabled':''}>${time(c.start)}${step>1&&c.first?'<small>'+(expanded.has(c.parent)?'−':'+')+'</small>':''}</button></th>`}html+='</tr></thead><tbody>';rows.forEach((r,i)=>{html+=`<tr><th class="lane">${deviceIds[i]}</th><th class="sum" title="Суточный счётчик: ${r.count??'нет данных'}">${r.count===null?'—':fmt(r.active)}</th>`;for(const c of cols){const n=[0,0,0,0];for(let j=c.start;j<c.start+c.len;j++)n[r.states[j]]++;const cls=n[3]===c.len?'cycle':n[2]===c.len?'on':n[1]===c.len?'off':n[0]===c.len?'unknown':'mixed';html+=`<td class="${cls} ${c.start%60===0?'hourstart':''}" data-lane="${i}" data-start="${c.start}" data-len="${c.len}" style="--active:${n[3]/c.len*100}%;--online:${(n[3]+n[2])/c.len*100}%;--known:${(c.len-n[0])/c.len*100}%"></td>`}html+='</tr>'});table.innerHTML=html+'</tbody>';fitEqualRows();if(anchor!==undefined)jump(anchor)}
 function jump(m){const th=table.querySelector('thead th[data-start="'+m+'"]');if(th)viewport.scrollLeft=th.offsetLeft-table.querySelector('.lane').offsetWidth-table.querySelector('.sum').offsetWidth}
-async function load(){const id=++seq;controller?.abort();controller=new AbortController();$('detail').textContent='';rows=makeRows([]);render();status('Загрузка…');try{const q=new URLSearchParams({select:'device_id,event_date,heartbeat_times,sensor_times,sensor_count,updated_at',event_date:'eq.'+date.value,order:'device_id.asc'});const res=await fetch(URL_BASE+'/rest/v1/pinspotter_daily?'+q,{headers:{apikey:KEY},signal:controller.signal});if(!res.ok)throw Error('HTTP '+res.status);const data=await res.json();if(id!==seq)return;rows=makeRows(data);render();status(data.length?'':'За выбранную дату нет данных.')}catch(e){if(id===seq&&e.name!=='AbortError')status('Не удалось загрузить данные: '+e.message,true)}}
-table.addEventListener('click',e=>{const b=e.target.closest('button[data-group]');if(b){const i=Number(b.dataset.group);if(expanded.has(i))expanded.delete(i);else expanded.add(i);render(i);return}const c=e.target.closest('td[data-lane]');if(!c)return;const i=Number(c.dataset.lane),start=Number(c.dataset.start),len=Number(c.dataset.len),n=[0,0,0,0];for(let j=start;j<start+len;j++)n[rows[i].states[j]]++;$('detail').textContent=`Дорожка ${i+1} · ${time(start)}${len>1?'–'+time(start+len-1):''} · Цикл: ${n[3]} мин · Включён без цикла: ${n[2]} · Нет сигнала: ${n[1]} · Нет данных: ${n[0]}`});
+let devicesLoadedAt=0;
+async function loadDevices(signal){
+  if(Date.now()-devicesLoadedAt<300000 && deviceIds.length)return;
+  const found=[];
+  let last=null;
+  while(true){
+    const q=new URLSearchParams({select:'device_id',order:'device_id.asc',limit:'1'});
+    if(last!==null)q.set('device_id','gt.'+last);
+    const res=await fetch(URL_BASE+'/rest/v1/pinspotter_daily?'+q,{headers:{apikey:KEY},signal});
+    if(!res.ok)throw Error('Список машин: HTTP '+res.status);
+    const data=await res.json();
+    if(!data.length)break;
+    last=data[0].device_id;found.push(last);
+  }
+  if(signal.aborted)return;
+  deviceIds=found;devicesLoadedAt=Date.now();
+}
+async function load(){const id=++seq;controller?.abort();controller=new AbortController();const oldScroll=viewport.scrollLeft;$('detail').textContent='';status('Загрузка…');try{await loadDevices(controller.signal);if(id!==seq)return;const q=new URLSearchParams({select:'device_id,event_date,heartbeat_times,sensor_times,sensor_count,updated_at',event_date:'eq.'+date.value,order:'device_id.asc'});const res=await fetch(URL_BASE+'/rest/v1/pinspotter_daily?'+q,{headers:{apikey:KEY},signal:controller.signal});if(!res.ok)throw Error('HTTP '+res.status);const data=await res.json();if(id!==seq)return;deviceIds=[...new Set([...deviceIds,...data.map(r=>r.device_id)])].sort((a,b)=>a-b);rows=makeRows(data);render();if(initialJumpPending){jump(600);initialJumpPending=false;}else{viewport.scrollLeft=oldScroll;}status(data.length?'':'За выбранную дату нет данных.')}catch(e){if(id===seq&&e.name!=='AbortError')status('Не удалось загрузить данные: '+e.message,true)}}
+table.addEventListener('click',e=>{const b=e.target.closest('button[data-group]');if(b){const i=Number(b.dataset.group);if(expanded.has(i))expanded.delete(i);else expanded.add(i);render(i);return}const c=e.target.closest('td[data-lane]');if(!c)return;const i=Number(c.dataset.lane),start=Number(c.dataset.start),len=Number(c.dataset.len),n=[0,0,0,0];for(let j=start;j<start+len;j++)n[rows[i].states[j]]++;$('detail').textContent=`Дорожка ${deviceIds[i]} · ${time(start)}${len>1?'–'+time(start+len-1):''} · Цикл: ${n[3]} мин · Включён без цикла: ${n[2]} · Нет сигнала: ${n[1]} · Нет данных: ${n[0]}`});
 $('scale').onchange=()=>{expanded.clear();render(Number($('jump').value))};for(let i=0;i<24;i++)$('jump').add(new Option(time(i*60),i*60));$('jump').onchange=()=>jump(Number($('jump').value));$('prev').onclick=()=>dayShift(-1);$('next').onclick=()=>dayShift(1);$('refresh').onclick=load;date.onchange=load;
 viewport.addEventListener('touchstart',e=>{if(e.touches.length===1){viewport._x=e.touches[0].clientX;viewport._y=e.touches[0].clientY;}},{passive:true});
 viewport.addEventListener('touchmove',e=>{if(e.touches.length===1&&Math.abs(e.touches[0].clientY-viewport._y)>Math.abs(e.touches[0].clientX-viewport._x)&&e.cancelable)e.preventDefault();},{passive:false});
@@ -40,12 +70,13 @@ viewport.addEventListener('touchmove',e=>{if(e.touches.length===1&&Math.abs(e.to
 function fitEqualRows(){
   const available=viewport.clientHeight;
   const heading=Math.min(36,Math.max(16,Math.floor(available*0.08)));
-  const lane=Math.max(0,Math.floor((available-heading)/14));
+  const lane=Math.max(0,(available-heading)/Math.max(1,deviceIds.length));
   table.style.setProperty('--heading-height',heading+'px');
   table.style.setProperty('--lane-height',lane+'px');
 }
 new ResizeObserver(fitEqualRows).observe(viewport);
 window.addEventListener('resize',fitEqualRows);
 fitEqualRows();
-date.value=kyiv(new Date(Date.now()-86400000)).slice(0,10);load();
+$('jump').value='600';date.value=kyiv(new Date()).slice(0,10);load();
+setInterval(()=>{if(date.value===kyiv(new Date()).slice(0,10))load();},300000);
 </script></body></html>
