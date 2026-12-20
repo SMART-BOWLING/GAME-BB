@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Данные по дате – 16 таблиц</title>
+  <title>PINSPOTTER — 14 дорожек</title>
   <style>
     /* УБИРАЕМ ПОВОРОТ И FIXED - ОСНОВНАЯ ПРОБЛЕМА СКРОЛЛА */
     * {
@@ -370,6 +370,12 @@
 </head>
 <body>
   <div class="container">
+    <form id="login-form" style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px">
+      <input id="login-email" type="email" placeholder="Email" required autocomplete="username">
+      <input id="login-password" type="password" placeholder="Пароль" required autocomplete="current-password">
+      <button type="submit">Войти</button>
+    </form>
+    <button id="logout" hidden>Выйти</button>
     <div id="status" class="status-message"></div>
     
     <div class="table-wrapper">
@@ -394,7 +400,11 @@
   </div>
 
   <script>
-    const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwJcg8Ov4_-ijxTLQxJDjm2-IKCmI8l0AAsDo4sMeU-avSQp3F_E54gyB7f26z_KaE0FA/exec';
+    const SUPABASE_URL = 'https://ewcqgzagukstaotmagpg.supabase.co';
+    const SUPABASE_KEY = 'sb_publishable_ZvYYXAB134dKxQpZW6CWDA_bbsFg6gg';
+    let accessToken = '';
+    let requestId = 0;
+    let activeRequest;
     const totalMinutes = 1440, groupInterval = 15, groupSize = 14;
     const letterRow = document.getElementById('letter-row'),
           timeRow = document.getElementById('time-row'),
@@ -487,7 +497,7 @@
 
     function buildBody() {
       const frag = document.createDocumentFragment();
-      for (let lane = 0; lane < 16; lane++) {
+      for (let lane = 0; lane < 14; lane++) {
         const tr = document.createElement('tr');
         const thLane = document.createElement('th'); 
         thLane.textContent = lane + 1; 
@@ -512,6 +522,7 @@
       overallTotal.textContent = '0ч 0м';
       allDataCells.forEach(r => {
         r.header.textContent = '';
+        r.header.title = '';
         r.cells.forEach(c => {
           c.classList.remove('active-cell');
           c.textContent = '';
@@ -521,83 +532,114 @@
     }
 
     function setStatus(message, isError = false) {
-      console.log(message);
-      if (isError) {
-        console.error(message);
-      }
+      statusEl.textContent = message;
+      statusEl.style.display = 'block';
+      statusEl.classList.toggle('error', isError);
     }
 
-    async function loadLaneData(idx, selectedDate) {
-      const controller = new AbortController();
-      fetchControllers.set(idx, controller);
-      try {
-        const url = `${SCRIPT_URL}?action=getData&index=${idx}&date=${selectedDate}&t=${Date.now()}`;
-        const response = await fetch(url, { signal: controller.signal });
-        if (!response.ok) throw new Error(`Ошибка HTTP: ${response.status}`);
-        const data = await response.json();
-        if (data.error) throw new Error(data.error);
-        return data;
-      } finally { fetchControllers.delete(idx); }
+    function minuteSet(values) {
+      return new Set((values || []).map(v => String(v).slice(0, 5)));
     }
 
     async function loadData() {
-      if (!datePicker.value || isLoading) return;
-      isLoading = true;
+      if (!datePicker.value || !accessToken) return;
+      const id = ++requestId;
+      if (activeRequest) activeRequest.abort();
+      activeRequest = new AbortController();
       clearRows();
-      setStatus('Загрузка данных...');
       const selectedDate = datePicker.value;
-      let done = 0, sumAll = 0;
-      const errors = [];
-      const promises = [];
+      setStatus('Загрузка данных из Supabase...');
       try {
-        for (let idx = 0; idx < allDataCells.length; idx++) {
-          promises.push(
-            loadLaneData(idx, selectedDate)
-              .then(data => {
-                const row = allDataCells[idx];
-                let sum = 0;
-                row.cells.forEach((cell, i) => {
-                  const time = `${String(Math.floor(i/60)).padStart(2,'0')}:${String(i%60).padStart(2,'0')}`;
-                  cell.classList.remove('active-cell');
-                  if (data.c && data.c.includes(time)) { 
-                    cell.classList.add('active-cell'); 
-                    cell.textContent = '🎳'; 
-                    sum++; 
-                  }
-                  else if (data.b && data.b.includes(time)) { 
-                    cell.textContent = ''; 
-                    cell.style.color = 'black'; 
-                  }
-                  else { 
-                    cell.textContent = '⚡︎'; 
-                    cell.style.color = '#dc143c'; 
-                  }
-                });
-                row.header.textContent = formatMinutes(sum);
-                sumAll += sum;
-                done++;
-                setStatus(`Загружено ${done} из 16 дорожек...`);
-              })
-              .catch(err => { 
-                console.error(`Ошибка дорожки ${idx+1}:`, err); 
-                errors.push(`Дорожка ${idx+1}: ${err.message}`); 
-                done++; 
-              })
-          );
-        }
-        await Promise.allSettled(promises);
+        const params = new URLSearchParams({
+          select: 'device_id,event_date,heartbeat_times,sensor_times,sensor_count,updated_at',
+          event_date: 'eq.' + selectedDate,
+          order: 'device_id.asc'
+        });
+        const response = await fetch(SUPABASE_URL + '/rest/v1/pinspotter_daily?' + params, {
+          headers: { apikey: SUPABASE_KEY, Authorization: 'Bearer ' + accessToken },
+          signal: activeRequest.signal
+        });
+        if (!response.ok) throw new Error('HTTP ' + response.status + ': ' + await response.text());
+        const data = await response.json();
+        if (id !== requestId) return;
+        const byDevice = new Map(data.map(r => [r.device_id, r]));
+        let sumAll = 0;
+        allDataCells.forEach((row, idx) => {
+          const record = byDevice.get(idx + 1);
+          if (!record) {
+            row.header.textContent = 'Нет данных';
+            row.cells.forEach(cell => { cell.textContent = '—'; cell.style.color = '#aaa'; });
+            return;
+          }
+          const heartbeat = minuteSet(record.heartbeat_times);
+          const sensor = minuteSet(record.sensor_times);
+          const kyiv = new Intl.DateTimeFormat('sv-SE', {
+            timeZone: 'Europe/Kyiv', year:'numeric', month:'2-digit', day:'2-digit',
+            hour:'2-digit', minute:'2-digit', hourCycle:'h23'
+          }).format(new Date(record.updated_at));
+          const cutoff = kyiv.slice(0,10) === selectedDate ? kyiv.slice(11,16) : '23:59';
+          let sum = 0;
+          row.cells.forEach((cell, i) => {
+            const time = `${String(Math.floor(i/60)).padStart(2,'0')}:${String(i%60).padStart(2,'0')}`;
+            if (sensor.has(time)) {
+              cell.classList.add('active-cell');
+              cell.textContent = '🎳';
+              sum++;
+            } else if (heartbeat.has(time)) {
+              cell.textContent = '';
+            } else if (time >= cutoff && kyiv.slice(0,10) === selectedDate) {
+              cell.textContent = '—';
+              cell.style.color = '#aaa';
+            } else {
+              cell.textContent = '⚡︎';
+              cell.style.color = '#dc143c';
+            }
+          });
+          row.header.textContent = formatMinutes(sum);
+          row.header.title = 'Минуты с циклом; суточный счётчик: ' + record.sensor_count;
+          sumAll += sum;
+        });
         overallTotal.textContent = formatMinutes(sumAll);
-        if (errors.length > 0) {
-          setStatus(`Загрузка завершена с ошибками: ${errors.join('; ')}`, true);
-        } else {
-          setStatus(`Данные за ${selectedDate} успешно загружены. Всего: ${formatMinutes(sumAll)}`);
-        }
-      } catch (error) { 
-        console.error('Общая ошибка:', error); 
-        setStatus(`Ошибка загрузки: ${error.message}`, true); 
+        setStatus(`Данные за ${selectedDate}: ${data.length} из 14 дорожек. 🎳 — цикл; ⚡︎ — нет обоих сигналов; — нет данных.`);
+      } catch (error) {
+        if (id === requestId && error.name !== 'AbortError') setStatus('Ошибка загрузки: ' + error.message, true);
       }
-      finally { isLoading = false; }
     }
+
+    document.getElementById('login-form').addEventListener('submit', async event => {
+      event.preventDefault();
+      try {
+        if (!SUPABASE_KEY.startsWith('sb_publishable_') && !SUPABASE_KEY.startsWith('eyJ')) {
+          throw new Error('Укажите публичный publishable/anon ключ в HTML.');
+        }
+        const response = await fetch(SUPABASE_URL + '/auth/v1/token?grant_type=password', {
+          method: 'POST',
+          headers: { apikey: SUPABASE_KEY, 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            email: document.getElementById('login-email').value,
+            password: document.getElementById('login-password').value
+          })
+        });
+        const data = await response.json();
+        if (!response.ok || !data.access_token) throw new Error(data.msg || data.message || 'Ошибка входа');
+        accessToken = data.access_token;
+        document.getElementById('login-password').value = '';
+        event.target.hidden = true;
+        event.target.style.display = 'none';
+        document.getElementById('logout').hidden = false;
+        await loadData();
+      } catch (error) { setStatus(error.message, true); }
+    });
+    document.getElementById('logout').addEventListener('click', () => {
+      accessToken = '';
+      ++requestId;
+      if (activeRequest) activeRequest.abort();
+      clearRows();
+      document.getElementById('login-form').hidden = false;
+      document.getElementById('login-form').style.display = 'flex';
+      document.getElementById('logout').hidden = true;
+      setStatus('Войдите для просмотра данных.');
+    });
 
     function init() {
       buildHeaders();
@@ -635,8 +677,7 @@
       });
       
       // Устанавливаем сегодняшнюю дату по умолчанию
-      const t = new Date();
-      const iso = `${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,'0')}-${String(t.getDate()).padStart(2,'0')}`;
+      const iso = new Intl.DateTimeFormat('sv-SE', {timeZone:'Europe/Kyiv',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(Date.now()-86400000));
       datePicker.value = iso;
       
       // Инициализация группировки
@@ -648,7 +689,7 @@
       });
       
       // Загрузка данных
-      setTimeout(loadData, 500);
+      setStatus('Войдите для просмотра данных.');
       
       // Предотвращаем масштабирование при двойном тапе на мобильных
       let lastTouchEnd = 0;
