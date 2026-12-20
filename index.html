@@ -555,7 +555,92 @@ td.mixed span { background:#ffffffdf; border-radius:4px; }
   cursor:pointer;
 }
 
-</style></head><body><div id="stage"><main class="app"><div id="status" role="status"></div><div id="detail" role="status"></div><div class="viewport" id="viewport"><table id="table"></table></div></main><div id="settingsShade"></div><dialog aria-modal="true" id="settings" aria-labelledby="settingsTitle"><div class="settings-title"><span id="settingsTitle">Настройки</span><button type="button" id="settingsClose" aria-label="Закрыть"><svg class="ui-icon lucide lucide-x" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div><div class="menu-fields" id="menuFields"><div class="date-field menu-field"><span class="field-label"><svg class="ui-icon lucide lucide-calendar-days" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v4m8-4v4M3 10h18"/><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01M16 18h.01"/></svg> Дата</span><div class="date-nav"><button id="prev" aria-label="Предыдущий день"><svg class="ui-icon lucide lucide-chevron-left" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button><div class="date-display"><span id="dateText" aria-hidden="true"></span><input type="date" id="date" aria-label="Дата"></div><button id="next" aria-label="Следующий день"><svg class="ui-icon lucide lucide-chevron-right" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button></div></div><label class="menu-field"><span class="field-label"><svg class="ui-icon lucide lucide-timer" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2h4m-2 12 3-3"/><circle cx="12" cy="14" r="8"/></svg> Масштаб времени</span><span class="select-wrap"><select id="scale"><option value="15">15 минут</option><option value="60">1 час</option><option value="1">1 минута</option></select><svg class="ui-icon lucide lucide-chevron-down" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></label><label class="menu-field"><span class="field-label"><svg class="ui-icon lucide lucide-clock" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg> Перейти ко времени</span><span class="select-wrap"><select id="jump"></select><svg class="ui-icon lucide lucide-chevron-down" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></label><div class="menu-actions"><button type="button" id="cyclePaletteOpen" aria-controls="cyclePalettePanel"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13.5" cy="6.5" r=".5"/><circle cx="17.5" cy="10.5" r=".5"/><circle cx="8.5" cy="7.5" r=".5"/><circle cx="6.5" cy="12.5" r=".5"/><path d="M12 3a9 9 0 1 0 0 18h1a2 2 0 0 0 0-4h-.5a1.5 1.5 0 0 1 0-3H16a5 5 0 0 0 5-5c0-3-4-6-9-6Z"/></svg><span class="palette-button-text">Цвет циклов</span><span class="cycle-preview" aria-hidden="true"></span></button><button id="refresh"><svg class="ui-icon lucide lucide-refresh-cw" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg> Обновить данные</button></div></div><section id="cyclePalettePanel" class="palette-panel" hidden><div class="palette-grid" role="group" aria-label="Цвет циклов"><button type="button" class="palette-swatch" data-color="#79c99c" style="--swatch:#79c99c" aria-label="Мягкий зелёный" aria-pressed="false" title="Мягкий зелёный"></button><button type="button" class="palette-swatch" data-color="#49b88d" style="--swatch:#49b88d" aria-label="Изумрудный" aria-pressed="false" title="Изумрудный"></button><button type="button" class="palette-swatch" data-color="#a7cc78" style="--swatch:#a7cc78" aria-label="Салатовый" aria-pressed="false" title="Салатовый"></button><button type="button" class="palette-swatch" data-color="#72bfe1" style="--swatch:#72bfe1" aria-label="Голубой" aria-pressed="false" title="Голубой"></button><button type="button" class="palette-swatch" data-color="#7c9fe9" style="--swatch:#7c9fe9" aria-label="Синий" aria-pressed="false" title="Синий"></button><button type="button" class="palette-swatch" data-color="#b3a0dc" style="--swatch:#b3a0dc" aria-label="Лавандовый" aria-pressed="false" title="Лавандовый"></button><button type="button" class="palette-swatch" data-color="#f4c477" style="--swatch:#f4c477" aria-label="Персиковый" aria-pressed="false" title="Персиковый"></button><button type="button" class="palette-swatch" data-color="#ee9fab" style="--swatch:#ee9fab" aria-label="Розовый" aria-pressed="false" title="Розовый"></button></div><div class="custom-color-row"><span class="custom-color-text">Свой цвет<span id="cycleHex">#79C99C</span></span><input id="cycleColorPicker" aria-label="Выбрать свой цвет циклов" type="color" value="#79c99c"></div><button id="cyclePaletteDone" type="button">Готово</button></section></dialog></div><script>
+/* Every picker is inside the rotated stage — no OS calendar, select or color sheets. */
+#stage #settings .settings-title { min-height:44px }
+#stage #settings #settingsTitle { flex:1 1 auto; min-width:0 }
+#stage #settings #menuBack {
+  width:44px; min-width:44px; max-width:44px; flex:0 0 44px;
+  height:44px; min-height:44px; padding:0; border-radius:50%; color:var(--accent);
+}
+#stage #settings #dateOpen {
+  display:flex; align-items:center; justify-content:center;
+  height:44px; padding:0 5px; min-width:0; border-radius:10px;
+}
+#stage #settings .menu-select {
+  display:flex; align-items:center; justify-content:space-between;
+  height:44px; width:100%; min-width:0; padding:0 10px; text-align:left;
+  font-size:16px; font-weight:450;
+}
+#stage #settings .menu-select > span { min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap }
+#stage #settings .menu-select > .ui-icon { color:#8e8e93; flex:0 0 16px; width:16px; height:16px }
+#stage #settings .picker-panel { display:grid; width:100%; min-width:0; gap:9px }
+#stage #settings .calendar-month {
+  display:grid; grid-template-columns:44px minmax(0,1fr) 44px; gap:8px; align-items:center;
+}
+#stage #settings .calendar-month > button { padding:0; color:var(--accent); font-size:23px }
+#stage #settings #calendarMonthText {
+  text-align:center; font-size:16px; font-weight:600; text-transform:capitalize; min-width:0;
+}
+#stage #settings .calendar-weekdays,
+#stage #settings #calendarDays { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:4px }
+#stage #settings .calendar-weekdays span { text-align:center; font-size:11px; color:#8e8e93; font-weight:550; line-height:16px }
+#stage #settings .calendar-day {
+  width:100%; min-width:0; height:37px; min-height:37px; padding:0;
+  border-radius:8px; border:1px solid transparent; font-size:14px;
+  background:#f5f5f7; font-variant-numeric:tabular-nums;
+}
+#stage #settings .calendar-day[data-today="true"] { color:var(--accent); border-color:#0071e340; font-weight:650 }
+#stage #settings .calendar-day[aria-pressed="true"],
+#stage #settings .picker-option[aria-pressed="true"] {
+  background:var(--accent); border-color:var(--accent); color:white; font-weight:600;
+}
+#stage #settings #calendarToday { background:#eaf3ff; color:var(--accent); font-weight:600; font-size:14px }
+#stage #settings .option-grid { display:grid; grid-template-columns:minmax(0,1fr); gap:7px; width:100%; min-width:0 }
+#stage #settings .option-grid.time-grid { grid-template-columns:repeat(4,minmax(0,1fr)) }
+#stage #settings .picker-option { font-size:14px; font-variant-numeric:tabular-nums; white-space:nowrap; padding:0 4px; }
+#stage #settings .custom-color-controls {
+  display:grid; gap:7px; min-width:0; padding:9px 10px; border:1px solid #e5e5ea;
+  border-radius:11px; background:#f5f5f7;
+}
+#stage #settings .custom-color-heading {
+  display:flex; align-items:center; gap:8px; font-size:13px; color:#3a3a3c;
+}
+#stage #settings .custom-color-heading .cycle-preview { width:22px; height:22px; flex-basis:22px }
+#stage #settings .custom-color-heading #cycleHex { margin-left:auto; font-size:12px; color:#6e6e73 }
+#stage #settings .color-slider-row {
+  display:grid; grid-template-columns:86px minmax(0,1fr) 38px; grid-column:auto; align-items:center;
+  gap:7px; min-width:0; margin:0; font-size:11px; color:#55555b;
+}
+#stage #settings .color-slider-row > span { min-width:0; font-weight:550 }
+#stage #settings .color-slider-row > output { text-align:right; font-size:10px; font-variant-numeric:tabular-nums }
+#stage #settings .color-slider-row input[type=range] {
+  appearance:none; -webkit-appearance:none; display:block; height:26px; min-height:26px; min-width:0;
+  width:100%; border:0; background:transparent; margin:0; padding:0; cursor:pointer; touch-action:none;
+}
+#stage #settings input[type=range]::-webkit-slider-runnable-track {
+  height:8px; border-radius:10px; background:var(--slider-track,#d8d8df);
+}
+#stage #settings input[type=range]::-webkit-slider-thumb {
+  appearance:none; -webkit-appearance:none; width:22px; height:22px; border:1px solid #d2d2d7;
+  border-radius:50%; margin-top:-7px; background:#fff; box-shadow:0 1px 3px #0002;
+}
+#stage #settings input[type=range]::-moz-range-track {
+  height:8px; border-radius:10px; background:var(--slider-track,#d8d8df);
+}
+#stage #settings input[type=range]::-moz-range-thumb {
+  width:20px; height:20px; border:1px solid #d2d2d7; border-radius:50%;
+  background:#fff; box-shadow:0 1px 3px #0002;
+}
+#stage #settings #cycleHue { --slider-track:linear-gradient(to right,#f00,#ff0,#0f0,#0ff,#00f,#f0f,#f00) }
+#stage.wide-menu #settings .calendar-day { height:29px; min-height:29px; font-size:13px }
+#stage.wide-menu #settings .calendar-month > button { height:36px; min-height:36px }
+#stage.wide-menu #settings #calendarToday { height:36px; min-height:36px }
+#stage.wide-menu #settings .picker-panel { gap:6px }
+#stage.wide-menu #settings .option-grid.time-grid { grid-template-columns:repeat(6,minmax(0,1fr)) }
+#stage.wide-menu #settings .custom-color-controls { padding:7px 10px; gap:4px }
+#stage.wide-menu #settings .color-slider-row input[type=range] { height:24px; min-height:24px }
+
+</style></head><body><div id="stage"><main class="app"><div id="status" role="status"></div><div id="detail" role="status"></div><div class="viewport" id="viewport"><table id="table"></table></div></main><div id="settingsShade"></div><dialog aria-modal="true" id="settings" aria-labelledby="settingsTitle"><div class="settings-title"><button id="menuBack" type="button" aria-label="Назад к настройкам" hidden><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button><span id="settingsTitle">Настройки</span><button type="button" id="settingsClose" aria-label="Закрыть"><svg class="ui-icon lucide lucide-x" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div><div class="menu-fields" id="menuFields"><div class="date-field menu-field"><span class="field-label"><svg class="ui-icon lucide lucide-calendar-days" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v4m8-4v4M3 10h18"/><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01M16 18h.01"/></svg> Дата</span><div class="date-nav"><button id="prev" aria-label="Предыдущий день"><svg class="ui-icon lucide lucide-chevron-left" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button><input type="hidden" id="date" hidden><button class="date-display" type="button" id="dateOpen" aria-label="Дата" aria-controls="calendarPanel" aria-expanded="false"><span id="dateText"></span></button><button id="next" aria-label="Следующий день"><svg class="ui-icon lucide lucide-chevron-right" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button></div></div><div class="menu-field"><span class="field-label"><svg class="ui-icon lucide lucide-timer" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2h4m-2 12 3-3"/><circle cx="12" cy="14" r="8"/></svg> Масштаб времени</span><div class="select-wrap"><input type="hidden" id="scale" value="15" hidden><button type="button" id="scaleOpen" class="menu-select" aria-controls="scalePanel" aria-expanded="false"><span id="scaleText">15 минут</span><svg class="ui-icon lucide lucide-chevron-down" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></div></div><div class="menu-field"><span class="field-label"><svg class="ui-icon lucide lucide-clock" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg> Перейти ко времени</span><div class="select-wrap"><input type="hidden" id="jump" value="600" hidden><button type="button" id="jumpOpen" class="menu-select" aria-controls="jumpPanel" aria-expanded="false"><span id="jumpText">10:00</span><svg class="ui-icon lucide lucide-chevron-down" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></div></div><div class="menu-actions"><button type="button" id="cyclePaletteOpen" aria-controls="cyclePalettePanel" aria-expanded="false"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13.5" cy="6.5" r=".5"/><circle cx="17.5" cy="10.5" r=".5"/><circle cx="8.5" cy="7.5" r=".5"/><circle cx="6.5" cy="12.5" r=".5"/><path d="M12 3a9 9 0 1 0 0 18h1a2 2 0 0 0 0-4h-.5a1.5 1.5 0 0 1 0-3H16a5 5 0 0 0 5-5c0-3-4-6-9-6Z"/></svg><span class="palette-button-text">Цвет циклов</span><span class="cycle-preview" aria-hidden="true"></span></button><button id="refresh"><svg class="ui-icon lucide lucide-refresh-cw" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg> Обновить данные</button></div></div><section id="cyclePalettePanel" class="palette-panel" hidden><div class="palette-grid" role="group" aria-label="Цвет циклов"><button type="button" class="palette-swatch" data-color="#79c99c" style="--swatch:#79c99c" aria-label="Мягкий зелёный" aria-pressed="false" title="Мягкий зелёный"></button><button type="button" class="palette-swatch" data-color="#49b88d" style="--swatch:#49b88d" aria-label="Изумрудный" aria-pressed="false" title="Изумрудный"></button><button type="button" class="palette-swatch" data-color="#a7cc78" style="--swatch:#a7cc78" aria-label="Салатовый" aria-pressed="false" title="Салатовый"></button><button type="button" class="palette-swatch" data-color="#72bfe1" style="--swatch:#72bfe1" aria-label="Голубой" aria-pressed="false" title="Голубой"></button><button type="button" class="palette-swatch" data-color="#7c9fe9" style="--swatch:#7c9fe9" aria-label="Синий" aria-pressed="false" title="Синий"></button><button type="button" class="palette-swatch" data-color="#b3a0dc" style="--swatch:#b3a0dc" aria-label="Лавандовый" aria-pressed="false" title="Лавандовый"></button><button type="button" class="palette-swatch" data-color="#f4c477" style="--swatch:#f4c477" aria-label="Персиковый" aria-pressed="false" title="Персиковый"></button><button type="button" class="palette-swatch" data-color="#ee9fab" style="--swatch:#ee9fab" aria-label="Розовый" aria-pressed="false" title="Розовый"></button></div><div class="custom-color-controls"><div class="custom-color-heading"><span class="cycle-preview" aria-hidden="true"></span><span>Свой цвет</span><span id="cycleHex">#79C99C</span></div><label class="color-slider-row"><span>Оттенок</span><input type="range" id="cycleHue" min="0" max="359" step="1" value="147" aria-label="Оттенок"><output id="hueValue"></output></label><label class="color-slider-row"><span>Насыщенность</span><input type="range" id="cycleSaturation" min="0" max="100" step="1" value="42" aria-label="Насыщенность"><output id="satValue"></output></label><label class="color-slider-row"><span>Светлота</span><input type="range" id="cycleLightness" min="0" max="100" step="1" value="63" aria-label="Светлота"><output id="lightValue"></output></label></div><button id="cyclePaletteDone" type="button">Готово</button></section><section id="calendarPanel" class="picker-panel" hidden><div class="calendar-month"><button type="button" id="calendarPrev" aria-label="Предыдущий месяц"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button><span id="calendarMonthText"></span><button type="button" id="calendarNext" aria-label="Следующий месяц"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button></div><div class="calendar-weekdays" aria-hidden="true"><span>Пн</span><span>Вт</span><span>Ср</span><span>Чт</span><span>Пт</span><span>Сб</span><span>Вс</span></div><div id="calendarDays" role="group" aria-label="Дни месяца"></div><button type="button" id="calendarToday">Сегодня</button></section><section id="scalePanel" class="picker-panel" hidden><div class="option-grid" id="scaleOptions" role="group" aria-label="Масштаб времени"><button type="button" class="picker-option" data-scale="15" aria-pressed="false">15 минут</button><button type="button" class="picker-option" data-scale="60" aria-pressed="false">1 час</button><button type="button" class="picker-option" data-scale="1" aria-pressed="false">1 минута</button></div></section><section id="jumpPanel" class="picker-panel" hidden><div class="option-grid time-grid" id="jumpOptions" role="group" aria-label="Время"><button type="button" class="picker-option" data-jump="0" aria-pressed="false">00:00</button><button type="button" class="picker-option" data-jump="60" aria-pressed="false">01:00</button><button type="button" class="picker-option" data-jump="120" aria-pressed="false">02:00</button><button type="button" class="picker-option" data-jump="180" aria-pressed="false">03:00</button><button type="button" class="picker-option" data-jump="240" aria-pressed="false">04:00</button><button type="button" class="picker-option" data-jump="300" aria-pressed="false">05:00</button><button type="button" class="picker-option" data-jump="360" aria-pressed="false">06:00</button><button type="button" class="picker-option" data-jump="420" aria-pressed="false">07:00</button><button type="button" class="picker-option" data-jump="480" aria-pressed="false">08:00</button><button type="button" class="picker-option" data-jump="540" aria-pressed="false">09:00</button><button type="button" class="picker-option" data-jump="600" aria-pressed="false">10:00</button><button type="button" class="picker-option" data-jump="660" aria-pressed="false">11:00</button><button type="button" class="picker-option" data-jump="720" aria-pressed="false">12:00</button><button type="button" class="picker-option" data-jump="780" aria-pressed="false">13:00</button><button type="button" class="picker-option" data-jump="840" aria-pressed="false">14:00</button><button type="button" class="picker-option" data-jump="900" aria-pressed="false">15:00</button><button type="button" class="picker-option" data-jump="960" aria-pressed="false">16:00</button><button type="button" class="picker-option" data-jump="1020" aria-pressed="false">17:00</button><button type="button" class="picker-option" data-jump="1080" aria-pressed="false">18:00</button><button type="button" class="picker-option" data-jump="1140" aria-pressed="false">19:00</button><button type="button" class="picker-option" data-jump="1200" aria-pressed="false">20:00</button><button type="button" class="picker-option" data-jump="1260" aria-pressed="false">21:00</button><button type="button" class="picker-option" data-jump="1320" aria-pressed="false">22:00</button><button type="button" class="picker-option" data-jump="1380" aria-pressed="false">23:00</button></div></section></dialog></div><script>
 const URL_BASE='https://ewcqgzagukstaotmagpg.supabase.co', KEY='sb_publishable_ZvYYXAB134dKxQpZW6CWDA_bbsFg6gg';
 const $=id=>document.getElementById(id), date=$('date'), table=$('table'), viewport=$('viewport');
 const DEFAULT_CYCLE_COLOR='#79c99c';
@@ -568,37 +653,125 @@ function readCycleColor(){
     const value=pair?decodeURIComponent(pair.slice(CYCLE_COLOR_KEY.length+1)):'';
     if(validCycleColor(value))return value.toLowerCase();
   }catch(e){}
-  // file: pages and browsers that block cookies may still permit local storage.
   try {const fallback=localStorage.getItem(CYCLE_COLOR_KEY);if(validCycleColor(fallback))return fallback.toLowerCase()}catch(e){}
   return DEFAULT_CYCLE_COLOR;
 }
-function applyCycleColor(value,save=false){
+function hexToHsl(hex){
+  const [r,g,b]=[1,3,5].map(i=>parseInt(hex.slice(i,i+2),16)/255);
+  const max=Math.max(r,g,b),min=Math.min(r,g,b),d=max-min,l=(max+min)/2;
+  let h=0,s=0;
+  if(d){
+    s=d/(1-Math.abs(2*l-1));
+    h=max===r?((g-b)/d)%6:max===g?(b-r)/d+2:(r-g)/d+4;
+    h=(h*60+360)%360;
+  }
+  return [Math.round(h)%360,Math.round(s*100),Math.round(l*100)];
+}
+function hslToHex(h,s,l){
+  s/=100;l/=100;
+  const c=(1-Math.abs(2*l-1))*s,x=c*(1-Math.abs((h/60)%2-1)),m=l-c/2;
+  const rgb=h<60?[c,x,0]:h<120?[x,c,0]:h<180?[0,c,x]:h<240?[0,x,c]:h<300?[x,0,c]:[c,0,x];
+  return '#'+rgb.map(n=>Math.round((n+m)*255).toString(16).padStart(2,'0')).join('');
+}
+function updateColorSliders(){
+  const h=Number($('cycleHue').value),s=Number($('cycleSaturation').value),l=Number($('cycleLightness').value);
+  $('hueValue').textContent=h+'°';$('satValue').textContent=s+'%';$('lightValue').textContent=l+'%';
+  $('cycleSaturation').style.setProperty('--slider-track','linear-gradient(to right,hsl('+h+' 0% '+l+'%),hsl('+h+' 100% '+l+'%))');
+  $('cycleLightness').style.setProperty('--slider-track','linear-gradient(to right,#000,hsl('+h+' '+s+'% 50%),#fff)');
+}
+function applyCycleColor(value,save=false,syncSliders=true){
   if(!validCycleColor(value))return;
   cycleColor=value.toLowerCase();
   document.documentElement.style.setProperty('--state-cycle',cycleColor);
-  $('cycleColorPicker').value=cycleColor;
   $('cycleHex').textContent=cycleColor.toUpperCase();
   document.querySelectorAll('.palette-swatch').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.color===cycleColor)));
+  if(syncSliders){
+    const [h,s,l]=hexToHsl(cycleColor);
+    $('cycleHue').value=h;$('cycleSaturation').value=s;$('cycleLightness').value=l;
+  }
+  updateColorSliders();
   if(save){
     try{document.cookie=CYCLE_COLOR_KEY+'='+encodeURIComponent(cycleColor)+'; Max-Age=31536000; Path=/; SameSite=Lax'+(location.protocol==='https:'?'; Secure':'')}catch(e){}
     try{localStorage.setItem(CYCLE_COLOR_KEY,cycleColor)}catch(e){}
   }
 }
-function showCyclePalette(show){
-  $('menuFields').hidden=show;
-  $('cyclePalettePanel').hidden=!show;
-  $('settingsTitle').textContent=show?'Цвет циклов':'Настройки';
+function applySliderColor(){
+  const h=Number($('cycleHue').value),s=Number($('cycleSaturation').value),l=Number($('cycleLightness').value);
+  applyCycleColor(hslToHex(h,s,l),true,false);
+}
+['cycleHue','cycleSaturation','cycleLightness'].forEach(id=>$(id).addEventListener('input',applySliderColor));
+document.querySelectorAll('.palette-swatch').forEach(button=>button.onclick=()=>applyCycleColor(button.dataset.color,true));
+applyCycleColor(readCycleColor());
+
+const menuPanels={main:'menuFields',date:'calendarPanel',scale:'scalePanel',jump:'jumpPanel',color:'cyclePalettePanel'};
+const menuTitles={main:'Настройки',date:'Выбор даты',scale:'Масштаб времени',jump:'Перейти ко времени',color:'Цвет циклов'};
+const menuTriggers={date:'dateOpen',scale:'scaleOpen',jump:'jumpOpen',color:'cyclePaletteOpen'};
+const scaleNames={'15':'15 минут','60':'1 час','1':'1 минута'};
+let menuPage='main',calendarYear=0,calendarMonth=0;
+function syncMenuValues(){
+  $('scaleText').textContent=scaleNames[$('scale').value]||scaleNames['15'];
+  $('jumpText').textContent=time(Number($('jump').value));
+  document.querySelectorAll('[data-scale]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.scale===$('scale').value)));
+  document.querySelectorAll('[data-jump]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.jump===$('jump').value)));
+}
+function showMenuPage(page,focus=true){
+  if(!menuPanels[page])return;
+  const previous=menuPage;menuPage=page;
+  Object.entries(menuPanels).forEach(([name,id])=>$(id).hidden=name!==page);
+  $('menuBack').hidden=page==='main';
+  $('settingsTitle').textContent=menuTitles[page];
+  Object.entries(menuTriggers).forEach(([name,id])=>$(id).setAttribute('aria-expanded',String(name===page)));
   $('settings').scrollTop=0;
-  if(!matchMedia('(pointer: coarse)').matches && $('settings').open){
-    (show?$('cyclePaletteDone'):$('cyclePaletteOpen')).focus({preventScroll:true});
+  if(page==='date'){
+    const [y,m]=date.value.split('-').map(Number);
+    calendarYear=y;calendarMonth=m-1;renderCalendar();
+  }
+  syncMenuValues();
+  if(focus&&!matchMedia('(pointer: coarse)').matches&&$('settings').open){
+    (page==='main'&&menuTriggers[previous]?$(menuTriggers[previous]):$('menuBack')).focus({preventScroll:true});
   }
 }
-$('cyclePaletteOpen').onclick=()=>showCyclePalette(true);
-$('cyclePaletteDone').onclick=()=>showCyclePalette(false);
-document.querySelectorAll('.palette-swatch').forEach(button=>button.onclick=()=>applyCycleColor(button.dataset.color,true));
-$('cycleColorPicker').addEventListener('input',e=>applyCycleColor(e.target.value,true));
-$('cycleColorPicker').addEventListener('change',e=>applyCycleColor(e.target.value,true));
-applyCycleColor(readCycleColor());
+function renderCalendar(){
+  const first=new Date(Date.UTC(calendarYear,calendarMonth,1,12));
+  const length=new Date(Date.UTC(calendarYear,calendarMonth+1,0,12)).getUTCDate();
+  const start=(first.getUTCDay()+6)%7;
+  const today=kyiv(new Date()).slice(0,10);
+  $('calendarMonthText').textContent=new Intl.DateTimeFormat('ru-RU',{month:'long',year:'numeric',timeZone:'UTC'}).format(first).replace(/ г\.$/,'');
+  let html='';
+  for(let i=0;i<start;i++)html+='<span aria-hidden="true"></span>';
+  for(let i=1;i<=length;i++){
+    const day=new Date(Date.UTC(calendarYear,calendarMonth,i,12)).toISOString().slice(0,10);
+    html+='<button type="button" class="calendar-day" data-date="'+day+'" data-today="'+String(day===today)+'" aria-label="'+day.split('-').reverse().join('.')+'" aria-pressed="'+String(day===date.value)+'">'+i+'</button>';
+  }
+  $('calendarDays').innerHTML=html;
+}
+function shiftCalendarMonth(delta){
+  const d=new Date(Date.UTC(calendarYear,calendarMonth+delta,1,12));
+  calendarYear=d.getUTCFullYear();calendarMonth=d.getUTCMonth();renderCalendar();
+}
+function chooseDate(value){
+  date.value=value;syncDateDisplay();showMenuPage('main');load();
+}
+$('dateOpen').onclick=()=>showMenuPage('date');
+$('scaleOpen').onclick=()=>showMenuPage('scale');
+$('jumpOpen').onclick=()=>showMenuPage('jump');
+$('cyclePaletteOpen').onclick=()=>showMenuPage('color');
+$('cyclePaletteDone').onclick=()=>showMenuPage('main');
+$('menuBack').onclick=()=>showMenuPage('main');
+$('calendarPrev').onclick=()=>shiftCalendarMonth(-1);
+$('calendarNext').onclick=()=>shiftCalendarMonth(1);
+$('calendarToday').onclick=()=>chooseDate(kyiv(new Date()).slice(0,10));
+$('calendarDays').onclick=e=>{
+  const button=e.target.closest('[data-date]');if(button)chooseDate(button.dataset.date);
+};
+$('scaleOptions').onclick=e=>{
+  const button=e.target.closest('[data-scale]');if(!button)return;
+  $('scale').value=button.dataset.scale;syncMenuValues();showMenuPage('main');$('scale').onchange();
+};
+$('jumpOptions').onclick=e=>{
+  const button=e.target.closest('[data-jump]');if(!button)return;
+  $('jump').value=button.dataset.jump;syncMenuValues();showMenuPage('main');$('jump').onchange();
+};
 
 const time=i=>String(Math.floor(i/60)).padStart(2,'0')+':'+String(i%60).padStart(2,'0');
 const fmt=n=>Math.floor(n/60)+'ч '+n%60+'м';
@@ -612,13 +785,9 @@ function syncDateDisplay(){
   const [year,month,day]=date.value.split('-');
   const formatted=day+'.'+month+'.'+year;
   $('dateText').textContent=formatted;
-  date.setAttribute('aria-label','Дата: '+formatted);
+  $('dateOpen').setAttribute('aria-label','Дата: '+formatted);
 }
-date.addEventListener('click',()=>{
-  if(typeof date.showPicker==='function'){
-    try{date.showPicker()}catch(e){}
-  }
-});
+
 function dayShift(n){const d=new Date(date.value+'T12:00:00Z');d.setUTCDate(d.getUTCDate()+n);date.value=d.toISOString().slice(0,10);load()}
 function makeRows(data){const map=new Map(data.map(r=>[r.device_id,r]));return deviceIds.map(device=>{const r=map.get(device), states=new Uint8Array(1440);if(!r)return {states,count:null,active:0};const h=new Set(r.heartbeat_times.map(v=>v.slice(0,5))),s=new Set(r.sensor_times.map(v=>v.slice(0,5)));const stamp=kyiv(new Date(r.updated_at)), cutoff=stamp.slice(0,10)===date.value?stamp.slice(11,16):'24:00';let active=0;for(let m=0;m<1440;m++){const t=time(m);states[m]=s.has(t)?3:h.has(t)?2:t>=cutoff?0:1;if(states[m]===3)active++}return {states,count:r.sensor_count,active}})}
 function columns(){const step=Number($('scale').value),out=[];for(let i=0;i<1440;i+=step){if(step>1&&expanded.has(i)){for(let j=i;j<i+step;j++)out.push({start:j,len:1,parent:i,first:j===i})}else out.push({start:i,len:step,parent:i,first:true})}return out}
@@ -649,10 +818,10 @@ viewport.addEventListener('touchmove',e=>{if(touchTap&&(e.touches.length!==1||Ma
 viewport.addEventListener('touchcancel',()=>{touchTap=null;},{passive:true});
 viewport.addEventListener('touchend',e=>{const tap=touchTap;touchTap=null;if(!tap||e.touches.length||!e.changedTouches.length)return;const t=e.changedTouches[0];if(Math.hypot(t.clientX-tap.x,t.clientY-tap.y)>10)return;if(e.cancelable)e.preventDefault();lastTouchToggle=performance.now();if(tap.settings)openSettings();else toggleGroup(tap.group);},{passive:false});
 table.addEventListener('click',e=>{if(performance.now()-lastTouchToggle<500)return;if(e.target.closest('#settingsOpen')){openSettings();return;}const b=e.target.closest('button[data-group]');if(b){if(!b.disabled)toggleGroup(Number(b.dataset.group));return}const c=e.target.closest('td[data-lane]');if(!c)return;const i=Number(c.dataset.lane),start=Number(c.dataset.start),len=Number(c.dataset.len),n=[0,0,0,0];for(let j=start;j<start+len;j++)n[rows[i].states[j]]++;$('detail').textContent=`Дорожка ${deviceIds[i]} · ${time(start)}${len>1?'–'+time(start+len-1):''} · Цикл: ${n[3]} мин · Включён без цикла: ${n[2]} · Нет сигнала: ${n[1]} · Нет данных: ${n[0]}`});
-function openSettings(){const d=$('settings');if(d.open)return;showCyclePalette(false);d.setAttribute('open','');$('settingsShade').classList.add('visible');document.querySelector('.app').inert=true; if(!matchMedia('(pointer: coarse)').matches)$('settingsClose').focus({preventScroll:true});}
-function closeSettings(){const d=$('settings');if(!d.open)return;d.removeAttribute('open');showCyclePalette(false);$('settingsShade').classList.remove('visible');document.querySelector('.app').inert=false;const x=viewport.scrollLeft;$('settingsOpen')?.focus({preventScroll:true});viewport.scrollLeft=x;}
+function openSettings(){const d=$('settings');if(d.open)return;showMenuPage('main',false);d.setAttribute('open','');$('settingsShade').classList.add('visible');document.querySelector('.app').inert=true; if(!matchMedia('(pointer: coarse)').matches)$('settingsClose').focus({preventScroll:true});}
+function closeSettings(){const d=$('settings');if(!d.open)return;d.removeAttribute('open');showMenuPage('main',false);$('settingsShade').classList.remove('visible');document.querySelector('.app').inert=false;const x=viewport.scrollLeft;$('settingsOpen')?.focus({preventScroll:true});viewport.scrollLeft=x;}
 $('settingsClose').onclick=closeSettings;$('settingsShade').onclick=closeSettings;
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('settings').open){e.preventDefault();closeSettings();}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('settings').open){e.preventDefault();if(menuPage!=='main')showMenuPage('main');else closeSettings();}});
 function orientStage(){
  const stage=$('stage'),vv=window.visualViewport,w=Math.round(vv?.width||document.documentElement.clientWidth),h=Math.round(vv?.height||window.innerHeight);
  const mobile=matchMedia('(pointer: coarse)').matches||(navigator.maxTouchPoints>0&&Math.min(w,h)<600);
@@ -663,7 +832,7 @@ function orientStage(){
  requestAnimationFrame(fitEqualRows);
 }
 window.addEventListener('resize',orientStage);window.visualViewport?.addEventListener('resize',orientStage);orientStage();
-$('scale').onchange=()=>{expanded.clear();render(Number($('jump').value))};for(let i=0;i<24;i++)$('jump').add(new Option(time(i*60),i*60));$('jump').onchange=()=>jump(Number($('jump').value));$('prev').onclick=()=>dayShift(-1);$('next').onclick=()=>dayShift(1);$('refresh').onclick=load;date.onchange=load;
+$('scale').onchange=()=>{expanded.clear();render(Number($('jump').value))};$('jump').onchange=()=>jump(Number($('jump').value));$('prev').onclick=()=>dayShift(-1);$('next').onclick=()=>dayShift(1);$('refresh').onclick=load;date.onchange=load;
 
 function fitEqualRows(){
   const available=viewport.clientHeight;
@@ -675,6 +844,6 @@ function fitEqualRows(){
 new ResizeObserver(fitEqualRows).observe(viewport);
 window.addEventListener('resize',fitEqualRows);
 fitEqualRows();
-$('jump').value='600';date.value=kyiv(new Date()).slice(0,10);load();
+$('jump').value='600';date.value=kyiv(new Date()).slice(0,10);syncMenuValues();load();
 setInterval(()=>{if(date.value===kyiv(new Date()).slice(0,10))load();},300000);
 </script></body></html>
