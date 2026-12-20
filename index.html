@@ -96,6 +96,28 @@ header button{min-width:44px;flex:0 0 44px} header input{flex:1;min-width:0;widt
  #stage #settings .settings-title{margin-bottom:6px}
 }
 #stage #table thead #settingsOpen svg{width:20px;height:20px;max-width:80%;max-height:85%;flex:none}
+
+/* Explicit viewport geometry; no percentage translation or intrinsic stage sizing. */
+html,body{position:static;width:100%;height:100%;margin:0;overflow:hidden}
+#stage,#stage.rotated{position:fixed;inset:auto;left:0;top:0;width:var(--stage-w,100vw);height:var(--stage-h,100dvh);transform:none;transform-origin:0 0;container-type:normal}
+#stage.rotated{transform:translateX(var(--screen-w)) rotate(90deg)}
+#stage .app,#stage.rotated .app{padding:6px 4px 4px;min-width:0;min-height:0}
+#stage .viewport{width:100%;min-width:0;max-width:100%;}
+#stage #settings{width:min(420px,calc(100% - 24px));max-width:calc(100% - 24px);max-height:calc(100% - 16px);height:auto;inset:50% auto auto 50%;transform:translate(-50%,-50%);margin:0;padding:12px;overflow:auto}
+#stage #settings .controls{width:100%;min-width:0;grid-template-columns:minmax(0,1fr);gap:10px}
+#stage #settings .date-nav{width:100%;min-width:0;grid-template-columns:44px minmax(0,1fr) 44px}
+#stage #settings .date-nav button{padding:0}
+#stage #settings .select-wrap,#stage #settings select{width:100%;min-width:0}
+#stage #settings select{padding:0 32px 0 10px}
+#stage #settings .select-wrap>.ui-icon{right:10px;flex:none}
+#stage #settings input[type=date]{min-inline-size:0;max-inline-size:100%;font-size:16px}
+#stage #settings input[type=date]::-webkit-datetime-edit{padding:0}
+#stage #settings .settings-title{margin-bottom:8px}
+#stage.wide-menu #settings{width:min(580px,calc(100% - 24px))}
+#stage.wide-menu #settings .controls{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 12px}
+#stage.wide-menu #settings label{grid-column:auto}
+#stage.wide-menu #settings .date-field{grid-column:1/-1}
+#stage #settings .field-label{line-height:1.25;white-space:normal}
 </style></head><body><div id="stage"><main class="app"><div id="status" role="status"></div><div id="detail" role="status"></div><div class="viewport" id="viewport"><table id="table"></table></div></main><div id="settingsShade"></div><dialog aria-modal="true" id="settings" aria-labelledby="settingsTitle"><div class="settings-title"><span id="settingsTitle">Настройки</span><button type="button" id="settingsClose" aria-label="Закрыть"><svg class="ui-icon lucide lucide-x" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div><div class="controls"><div class="date-field"><span class="field-label"><svg class="ui-icon lucide lucide-calendar-days" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v4m8-4v4M3 10h18"/><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01M16 18h.01"/></svg> Дата</span><div class="date-nav"><button id="prev" aria-label="Предыдущий день"><svg class="ui-icon lucide lucide-chevron-left" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button><input type="date" id="date" aria-label="Дата"><button id="next" aria-label="Следующий день"><svg class="ui-icon lucide lucide-chevron-right" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button></div></div><label><span class="field-label"><svg class="ui-icon lucide lucide-timer" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2h4m-2 12 3-3"/><circle cx="12" cy="14" r="8"/></svg> Масштаб времени</span><span class="select-wrap"><select id="scale"><option value="15">15 минут</option><option value="60">1 час</option><option value="1">1 минута</option></select><svg class="ui-icon lucide lucide-chevron-down" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></label><label><span class="field-label"><svg class="ui-icon lucide lucide-clock" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg> Перейти ко времени</span><span class="select-wrap"><select id="jump"></select><svg class="ui-icon lucide lucide-chevron-down" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></label><button id="refresh"><svg class="ui-icon lucide lucide-refresh-cw" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg> Обновить данные</button></div></dialog></div><script>
 const URL_BASE='https://ewcqgzagukstaotmagpg.supabase.co', KEY='sb_publishable_ZvYYXAB134dKxQpZW6CWDA_bbsFg6gg';
 const $=id=>document.getElementById(id), date=$('date'), table=$('table'), viewport=$('viewport');
@@ -138,7 +160,15 @@ function openSettings(){const d=$('settings');if(d.open)return;d.setAttribute('o
 function closeSettings(){const d=$('settings');if(!d.open)return;d.removeAttribute('open');$('settingsShade').classList.remove('visible');document.querySelector('.app').inert=false;const x=viewport.scrollLeft;$('settingsOpen')?.focus({preventScroll:true});viewport.scrollLeft=x;}
 $('settingsClose').onclick=closeSettings;$('settingsShade').onclick=closeSettings;
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('settings').open){e.preventDefault();closeSettings();}});
-function orientStage(){const stage=$('stage'),w=window.innerWidth,h=window.innerHeight;const mobile=matchMedia('(pointer: coarse)').matches||navigator.maxTouchPoints>0&&Math.min(w,h)<600;stage.style.setProperty('--screen-w',w+'px');stage.style.setProperty('--screen-h',h+'px');stage.classList.toggle('rotated',mobile&&h>w);requestAnimationFrame(fitEqualRows);}
+function orientStage(){
+ const stage=$('stage'),w=document.documentElement.clientWidth,h=window.innerHeight;
+ const mobile=matchMedia('(pointer: coarse)').matches||(navigator.maxTouchPoints>0&&Math.min(w,h)<600);
+ const rotate=mobile&&h>w, sw=rotate?h:w, sh=rotate?w:h;
+ stage.style.setProperty('--screen-w',w+'px');
+ stage.style.setProperty('--stage-w',sw+'px');stage.style.setProperty('--stage-h',sh+'px');
+ stage.classList.toggle('rotated',rotate);stage.classList.toggle('wide-menu',sw>=480&&sh<=550);
+ requestAnimationFrame(fitEqualRows);
+}
 window.addEventListener('resize',orientStage);orientStage();
 $('scale').onchange=()=>{expanded.clear();render(Number($('jump').value))};for(let i=0;i<24;i++)$('jump').add(new Option(time(i*60),i*60));$('jump').onchange=()=>jump(Number($('jump').value));$('prev').onclick=()=>dayShift(-1);$('next').onclick=()=>dayShift(1);$('refresh').onclick=load;date.onchange=load;
 
