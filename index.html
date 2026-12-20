@@ -19,7 +19,7 @@ header,#status,#detail{flex:none} #status,#detail{padding:3px 6px;font-size:10px
 #table thead button{display:block;overflow:hidden;max-height:100%}
 #table tbody th{font-size:min(12px,calc(var(--lane-height,20px) * .65))}
 
-.app{gap:4px;padding: max(0px,env(safe-area-inset-top)) max(4px,env(safe-area-inset-right)) max(4px,env(safe-area-inset-bottom)) max(4px,env(safe-area-inset-left))}
+.app{gap:4px;padding: calc(env(safe-area-inset-top, 0px) + 6px) max(4px,env(safe-area-inset-right)) max(4px,env(safe-area-inset-bottom)) max(4px,env(safe-area-inset-left))}
 header{order:3;flex:none} #status,#detail{order:2} .viewport{order:1}
 header .controls{display:flex;flex-wrap:nowrap;width:100%;gap:4px;align-items:center}
 header button,header input,header select{min-height:44px;height:44px;font-size:14px;padding:4px 8px;touch-action:manipulation}
